@@ -1,7 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_2/onboarding_screen_two.dart';
 
-class OnboardingScreen extends StatelessWidget {
+class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
+
+  @override
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends State<OnboardingScreen> {
+  int index = 0;
+  void changePage() {
+    index++;
+    setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -10,14 +22,35 @@ class OnboardingScreen extends StatelessWidget {
       body: SafeArea(
         child: Center(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(17, 0, 17, 0),
+            // padding: const EdgeInsets.fromLTRB(17, 0, 17, 0),
+            padding: EdgeInsets.symmetric(horizontal: 17),
+            // padding: EdgeInsets.all(100),
             child: Column(
               // mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('1/3'),
+                    // Use RichText Instead of Row
+                    Row(
+                      children: [
+                        Text(
+                          (index + 1).toString(),
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 18,
+                          ),
+                        ),
+                        Text(
+                          '/3',
+                          style: TextStyle(
+                            fontSize: 18,
+                            color: Color(0xffA0A0A1),
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
                     Text(
                       'Skip',
                       style: TextStyle(
@@ -29,6 +62,7 @@ class OnboardingScreen extends StatelessWidget {
                   ],
                 ),
                 Spacer(),
+                Image.asset('assets/onboarding1.png'),
                 Text(
                   'Choose Product',
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
@@ -44,14 +78,55 @@ class OnboardingScreen extends StatelessWidget {
                 ),
                 Spacer(),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      'Next',
-                      style: TextStyle(
-                        color: Color(0xffF83758),
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
+                    SizedBox.shrink(),
+                    Row(
+                      spacing: 10,
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            color: Color(0xff17223B),
+                            borderRadius: BorderRadius.circular(50),
+                          ),
+                          height: 8,
+                          width: 40,
+                        ),
+                        Container(
+                          height: 10,
+                          width: 10,
+                          decoration: BoxDecoration(
+                            color: Color(0xff17223B).withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(50),
+                          ),
+                        ),
+                        Container(
+                          height: 10,
+                          width: 10,
+                          decoration: BoxDecoration(
+                            color: Color(0xff17223B).withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(50),
+                          ),
+                        ),
+                      ],
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        // changePage();
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => OnboardingScreenTwo(),
+                          ),
+                        );
+                      },
+                      child: Text(
+                        'Next',
+                        style: TextStyle(
+                          color: Color(0xffF83758),
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ],
